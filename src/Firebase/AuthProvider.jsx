@@ -17,7 +17,9 @@ const googleProvider = new GoogleAuthProvider();
 const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoding] = useState(true);
+    const [roleLoading, setRoleLoding] = useState(true);
     const [role, setRole] = useState('')
+    const [userStatus, setuserStatus] = useState('')
 
     // console.log(user)
 
@@ -77,7 +79,10 @@ const AuthProvider = ({ children }) => {
         axios.get(`http://localhost:5000/users/role/${user.email}`)
             .then(res => {
                 setRole(res.data.role)
-                
+                setuserStatus(res.data.status)
+                console.log(res.data)
+                setRoleLoding(false)
+
             })
     }, [user])
 
@@ -96,6 +101,8 @@ const AuthProvider = ({ children }) => {
         auth,
         getAuth,
         role,
+        roleLoading,
+        userStatus
 
     };
     return <AuthContext value={authData}>{children}</AuthContext>

@@ -37,16 +37,16 @@ const Header = () => {
             <NavLink to="/" className={navLinkStyle}>
               Home
             </NavLink>
-            <NavLink to="/game" className={navLinkStyle}>
-              All Pet
+            <NavLink to="/donation" className={navLinkStyle}>
+              Donation
             </NavLink>
-            <NavLink to="/about" className={navLinkStyle}>
-              About
+            <NavLink to="/dashbord/main" className={navLinkStyle}>
+             Dashbord
             </NavLink>
 
             {user && (
               <>
-                <NavLink to="/addService" className={navLinkStyle}>
+                {/* <NavLink to="/addService" className={navLinkStyle}>
                   Add Service
                 </NavLink>
                 <NavLink to="/myListing" className={navLinkStyle}>
@@ -54,7 +54,7 @@ const Header = () => {
                 </NavLink>
                 <NavLink to="/orders" className={navLinkStyle}>
                   Orders
-                </NavLink>
+                </NavLink> */}
               </>
             )}
           </nav>
