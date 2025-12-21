@@ -43,6 +43,9 @@ const Header = () => {
             <NavLink to="/dashbord/main" className={navLinkStyle}>
              Dashbord
             </NavLink>
+            <NavLink to="/search" className={navLinkStyle}>
+             Search
+            </NavLink>
 
             {user && (
               <>

@@ -12,6 +12,7 @@ import PrivateRoute from "./Firebase/PrivateRoute";
 import MyRequest from "./MyRequest";
 import Donation from "./Donation";
 import PaymentSuccess from "./PaymentSuccess";
+import Search from "./Search";
 
 const router = createBrowserRouter([
     {
@@ -35,8 +36,12 @@ const router = createBrowserRouter([
                 Component: Register
             },
             {
-                path: "/payment-success",
+                path: "payment-success",
                 Component: PaymentSuccess
+            },
+            {
+                path: "search",
+                Component: Search
             },
 
 
