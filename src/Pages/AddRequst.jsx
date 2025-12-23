@@ -18,12 +18,12 @@ const AddRequst = () => {
 
 
     useEffect(() => {
-        axios.get('/public/upazilas.json')
+        axios.get('/upazilas.json')
             .then(res => {
                 setUpazilas(res.data.upazilas)
 
             })
-        axios.get('/public/District.json')
+        axios.get('/District.json')
             .then(res => {
                 setDistrict(res.data.districts)
             })
@@ -98,7 +98,7 @@ const AddRequst = () => {
 
             <form onSubmit={handleRequst } className="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-                {/* Requester Name */}
+                
                 <div>
                     <label className="label">Requester Name</label>
                     <input
@@ -110,7 +110,7 @@ const AddRequst = () => {
                     />
                 </div>
 
-                {/* Requester Email */}
+            
                 <div>
                     <label className="label">Requester Email</label>
                     <input
@@ -122,7 +122,7 @@ const AddRequst = () => {
                     />
                 </div>
 
-                {/* Recipient Name */}
+            
                 <div>
                     <label className="label">Recipient Name</label>
                     <input
@@ -133,7 +133,7 @@ const AddRequst = () => {
                     />
                 </div>
 
-                {/* District */}
+            
                 <select value={districtOk} onChange={(e) => setDistrictOk(e.target.value)} name='district' defaultValue="Couch Role" className="select w-full mt-6" >
 
                     <option value="" disabled selected>Select District</option>
@@ -144,7 +144,7 @@ const AddRequst = () => {
 
                 </select>
 
-                {/* Upazila */}
+                
                 <div>
                     <label className="label">Recipient Upazila</label>
 
@@ -159,7 +159,7 @@ const AddRequst = () => {
                     </select>
                 </div>
 
-                {/* Hospital Name */}
+
                 <div>
                     <label className="label">Hospital Name</label>
                     <input
@@ -171,7 +171,7 @@ const AddRequst = () => {
                     />
                 </div>
 
-                {/* Full Address */}
+    
                 <div className="md:col-span-2">
                     <label className="label">Full Address Line</label>
                     <input
@@ -183,7 +183,7 @@ const AddRequst = () => {
                     />
                 </div>
 
-                {/* Blood Group */}
+        
                 <div>
                     <label className="label">Blood Group</label>
                     <select name="bloodGroup" className="select select-bordered w-full" required>
@@ -194,7 +194,7 @@ const AddRequst = () => {
                     </select>
                 </div>
 
-                {/* Donation Date */}
+            
                 <div>
                     <label className="label">Donation Date</label>
                     <input
@@ -205,7 +205,7 @@ const AddRequst = () => {
                     />
                 </div>
 
-                {/* Donation Time */}
+        
                 <div>
                     <label className="label">Donation Time</label>
                     <input
@@ -216,7 +216,7 @@ const AddRequst = () => {
                     />
                 </div>
 
-                {/* Request Message */}
+            
                 <div className="md:col-span-2">
                     <label className="label">Request Message</label>
                     <textarea
@@ -228,7 +228,7 @@ const AddRequst = () => {
                     />
                 </div>
 
-                {/* Submit Button */}
+                
                 <div className="md:col-span-2">
                     <button type="submit" className="btn btn-error w-full text-white">
                         Request Blood Donation

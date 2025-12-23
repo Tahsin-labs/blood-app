@@ -1,4 +1,3 @@
-// import { NavLink } from "react-router-dom";
 import {
   LayoutDashboard,
   Users,
@@ -10,23 +9,26 @@ import { NavLink } from "react-router";
 import { AuthContext } from "../Firebase/AuthProvider";
 
 const Aside = () => {
-  const { role } = useContext(AuthContext)
+  const { role } = useContext(AuthContext);
+
   const baseClass =
-    "flex items-center gap-3 px-4 py-3 rounded-lg transition-all font-medium";
+    "flex items-center gap-3 px-4 py-3 rounded-lg transition-all font-medium justify-center lg:justify-start";
 
   return (
-    <aside className="w-64 h-screen bg-white border-r shadow-sm">
-      {/* Logo */}
-      <div className="p-6 border-b">
+    <aside className="w-16 lg:w-64 h-screen bg-white border-r shadow-sm">
+
+      {/* Header */}
+      <div className="p-6 border-b hidden lg:block">
         <h1 className="text-2xl font-bold text-blue-600">
-          Admin Panel
+          {role === "admin" ? "Admin Panel" : "Donor Panel"}
         </h1>
       </div>
 
-      {/* Menu */}
-      <nav className="p-4 space-y-2">
+      <nav className="p-2 lg:p-4 space-y-2">
+
+        {/* Dashboard */}
         <NavLink
-          to="/dashbord/main"
+          to="/dashbord"
           className={({ isActive }) =>
             `${baseClass} ${isActive
               ? "bg-blue-600 text-white"
@@ -35,11 +37,12 @@ const Aside = () => {
           }
         >
           <LayoutDashboard size={20} />
-          Dashboard
+          <span className="hidden lg:inline">Dashboard</span>
         </NavLink>
 
-        {
-          role == "admin" && (<NavLink
+        {/* Admin Only */}
+        {role === "admin" && (
+          <NavLink
             to="/dashbord/allUser"
             className={({ isActive }) =>
               `${baseClass} ${isActive
@@ -49,11 +52,11 @@ const Aside = () => {
             }
           >
             <Users size={20} />
-            All Users
-          </NavLink>)
-        }
+            <span className="hidden lg:inline">All Users</span>
+          </NavLink>
+        )}
 
-
+        {/* Add Request */}
         <NavLink
           to="requst"
           className={({ isActive }) =>
@@ -64,10 +67,10 @@ const Aside = () => {
           }
         >
           <Package size={20} />
-          Add Requst
+          <span className="hidden lg:inline">Add Request</span>
         </NavLink>
 
-
+        {/* My Request */}
         <NavLink
           to="/dashbord/myRequest"
           className={({ isActive }) =>
@@ -78,8 +81,9 @@ const Aside = () => {
           }
         >
           <Settings size={20} />
-          my request
+          <span className="hidden lg:inline">My Request</span>
         </NavLink>
+
       </nav>
     </aside>
   );

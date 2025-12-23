@@ -15,7 +15,7 @@ const AddProduct = () => {
     const quantity = form.quantity.value;
     const payment = form.payment.value;
 
-    // ✅ CORRECT WAY TO GET FILE
+    
     const file = form.image.files[0];
 
     if (!file) {
@@ -24,7 +24,7 @@ const AddProduct = () => {
     }
 
     try {
-      // ✅ IMGBB UPLOAD USING FORMDATA
+      
       const imageData = new FormData();
       imageData.append("image", file);
 
@@ -40,7 +40,7 @@ const AddProduct = () => {
 
       const mainPhotoURL = imgRes.data.data.display_url;
 
-      // ✅ PRODUCT DATA (NO FILE HERE)
+      
       const productData = {
         name,
         category,
@@ -53,9 +53,9 @@ const AddProduct = () => {
 
       console.log(productData);
 
-      // ✅ SAVE PRODUCT
+  
       const res = await axios.post(
-        "http://localhost:5000/products",
+        "https://blood-back-ten.vercel.app/products",
         productData
       );
 

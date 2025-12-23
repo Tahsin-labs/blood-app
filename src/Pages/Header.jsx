@@ -26,10 +26,11 @@ const Header = () => {
           {/* LOGO */}
           <Link to="/" className="flex items-center">
             <img
-              src="https://amarpet.com/assets/icons/amar-pet.svg"
+              src="https://i.ibb.co.com/hJdyNtDr/images-3-removebg-preview.png"
               alt="logo"
-              className="w-32 sm:w-36"
+              className="w-32 sm:w-46"
             />
+
           </Link>
 
 
@@ -40,24 +41,18 @@ const Header = () => {
             <NavLink to="/donation" className={navLinkStyle}>
               Donation
             </NavLink>
-            <NavLink to="/dashbord/main" className={navLinkStyle}>
-             Dashbord
-            </NavLink>
+            {/* <NavLink to="/dashbord/" className={navLinkStyle}>
+              Dashbord
+            </NavLink> */}
             <NavLink to="/search" className={navLinkStyle}>
-             Search
+              Search
             </NavLink>
 
             {user && (
               <>
-                {/* <NavLink to="/addService" className={navLinkStyle}>
-                  Add Service
+                <NavLink to="/dashbord/" className={navLinkStyle}>
+                  Dashbord
                 </NavLink>
-                <NavLink to="/myListing" className={navLinkStyle}>
-                  Listing
-                </NavLink>
-                <NavLink to="/orders" className={navLinkStyle}>
-                  Orders
-                </NavLink> */}
               </>
             )}
           </nav>
@@ -168,42 +163,29 @@ const Header = () => {
                   </NavLink>
                   <NavLink
                     onClick={() => setMobileMenuOpen(false)}
-                    to="/game"
+                    to="/donation"
                     className="block px-2 py-2 rounded hover:bg-pink-50"
                   >
-                    All Pet
+                    Donation
                   </NavLink>
                   <NavLink
                     onClick={() => setMobileMenuOpen(false)}
-                    to="/about"
+                    to="/search"
                     className="block px-2 py-2 rounded hover:bg-pink-50"
                   >
-                    About
+                    Search
                   </NavLink>
 
                   {user && (
                     <>
                       <NavLink
                         onClick={() => setMobileMenuOpen(false)}
-                        to="/addService"
+                        to="/dashbord/"
                         className="block px-2 py-2 rounded hover:bg-pink-50"
                       >
-                        Add Service
+                        Dashbord
                       </NavLink>
-                      <NavLink
-                        onClick={() => setMobileMenuOpen(false)}
-                        to="/myListing"
-                        className="block px-2 py-2 rounded hover:bg-pink-50"
-                      >
-                        Listing
-                      </NavLink>
-                      <NavLink
-                        onClick={() => setMobileMenuOpen(false)}
-                        to="/orders"
-                        className="block px-2 py-2 rounded hover:bg-pink-50"
-                      >
-                        Orders
-                      </NavLink>
+
                     </>
                   )}
                 </nav>

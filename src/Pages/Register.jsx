@@ -6,7 +6,7 @@ import axios from 'axios';
 // import { AuthContext } from '../Provider/AuthProvider';
 
 const Register = () => {
-    const { creatUser, setUser, updateUser, handleGoogleIn } = use(AuthContext);
+    const { creatUser, setUser, updateUser, handleGoogleIn,setUserCreated } = use(AuthContext);
     const [passError, setPassError] = useState("");
     const [upazilas, setUpazilas] = useState([])
     const [upazilasOk, setUpazilasOk] = useState("")
@@ -20,12 +20,12 @@ const Register = () => {
 
 
     useEffect(() => {
-        axios.get('/public/upazilas.json')
+        axios.get('/upazilas.json')
             .then(res => {
                 setUpazilas(res.data.upazilas)
 
             })
-        axios.get('/public/District.json')
+        axios.get('/District.json')
             .then(res => {
                 setDistrict(res.data.districts)
             })
@@ -97,9 +97,11 @@ const Register = () => {
                     const user = result.user;
                     updateUser({ displayName: name, photoURL: mainPhotoURL })
                         .then(() => {
-                            setUser({ ...user, displayName: name, photoURL: mainPhotoURL });
-                            axios.post('http://localhost:5000/users', fromData).then(res => {
+
+                            axios.post('https://blood-back-ten.vercel.app/users', fromData).then(res => {
                                 console.log(res.data)
+                                setUser({ ...user, displayName: name, photoURL: mainPhotoURL });
+                                setUserCreated(true)
                             })
                                 .catch(err => {
                                     console.log(err)

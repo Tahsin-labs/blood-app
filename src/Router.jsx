@@ -4,8 +4,8 @@ import Home from "./Pages/Home";
 import Login from "./Pages/Login";
 import Register from "./Pages/Register";
 import DashbordOutlate from "./DashbordOutlate";
-import MainBord from "./Dashbord/MainBord";
-import AddProduct from "./Pages/AddProduct";
+
+
 import AddRequst from "./Pages/AddRequst";
 import AllUser from "./AllUser";
 import PrivateRoute from "./Firebase/PrivateRoute";
@@ -13,6 +13,8 @@ import MyRequest from "./MyRequest";
 import Donation from "./Donation";
 import PaymentSuccess from "./PaymentSuccess";
 import Search from "./Search";
+import Profile from "./Profile";
+import DonorDashboard from "./DonorDashboard";
 
 const router = createBrowserRouter([
     {
@@ -43,33 +45,41 @@ const router = createBrowserRouter([
                 path: "search",
                 Component: Search
             },
+            {
+                path: "profile",
+                Component: Profile
+            },
 
 
         ]
     },
     {
         path: "/dashbord",
-        element: <PrivateRoute><DashbordOutlate></DashbordOutlate></PrivateRoute>,
+        element: (
+            <PrivateRoute>
+                <DashbordOutlate />
+            </PrivateRoute>
+        ),
         children: [
             {
-                path: 'main',
-                element: <MainBord></MainBord>
+                index: true,
+                element: <DonorDashboard />
             },
             {
                 path: 'allUser',
-                element: <AllUser></AllUser>
+                element: <AllUser />
             },
             {
                 path: 'requst',
-                element: <AddRequst></AddRequst>
+                element: <AddRequst />
             },
             {
                 path: 'myRequest',
-                element: <MyRequest></MyRequest>
-            },
-
+                element: <MyRequest />
+            }
         ]
     }
+
 ]);
 
 export default router

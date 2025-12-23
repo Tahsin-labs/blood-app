@@ -5,7 +5,7 @@ import { AuthContext } from './AuthProvider';
 
 const PrivateRoute = ({ children }) => {
     const { user, loading, roleLoading, userStatus } = use(AuthContext)
-    // console.log(userStatus)
+    console.log(userStatus,user)
     const location = useLocation()
 
     if (loading || roleLoading) {

@@ -20,8 +20,8 @@ const AuthProvider = ({ children }) => {
     const [roleLoading, setRoleLoding] = useState(true);
     const [role, setRole] = useState('')
     const [userStatus, setuserStatus] = useState('')
-
-    // console.log(user)
+  const [userCreated,setUserCreated] = useState(false)
+    console.log(user,userStatus)
 
     const creatUser = (email, password) => {
         return createUserWithEmailAndPassword(auth, email, password);
@@ -76,15 +76,15 @@ const AuthProvider = ({ children }) => {
 
     useEffect(() => {
         if (!user) return;
-        axios.get(`http://localhost:5000/users/role/${user.email}`)
+        axios.get(`https://blood-back-ten.vercel.app/users/role/${user?.email}`)
             .then(res => {
                 setRole(res.data.role)
                 setuserStatus(res.data.status)
-                console.log(res.data)
+                // console.log(res.data)
                 setRoleLoding(false)
 
             })
-    }, [user])
+    }, [user?.email,userCreated])
 
 
 
@@ -102,7 +102,7 @@ const AuthProvider = ({ children }) => {
         getAuth,
         role,
         roleLoading,
-        userStatus
+        userStatus,userCreated,setUserCreated
 
     };
     return <AuthContext value={authData}>{children}</AuthContext>
