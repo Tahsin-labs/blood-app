@@ -34,7 +34,7 @@ const AllUser = () => {
                 <thead>
                     <tr>
                         <th>Name/Email</th>
-                        <th>Details</th>
+                        <th>Upazila</th>
                         <th>Status</th>
                         <th>Action</th>
                     </tr>
@@ -56,9 +56,9 @@ const AllUser = () => {
                                 </div>
                             </td>
                             <td>
-                                Zemlak, Daniel and Leannon
+                              
                                 <br />
-                                <span className="badge badge-ghost badge-sm">Desktop Support Technician</span>
+                                <span className="badge badge-ghost badge-sm">{user.upazilasOk}</span>
                             </td>
                             <td>{user.status}</td>
                             <td>
